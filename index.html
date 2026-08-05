@@ -115,7 +115,7 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-pink-500 selection:text-white">
 
-    <!-- Navigation Bar -->
+    <!-- Barra de Navegacion-->
     <header class="sticky top-0 z-50 glass-card border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="" class="flex items-center gap-3 group">
@@ -130,7 +130,7 @@
                 </div>
             </a>
 
-            <!-- Desktop Nav -->
+            <!-- Navegacion en secciones -->
             <nav class="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-slate-800">
                 <a href="#inicio" class="px-4 py-2 rounded-full text-sm font-semibold hover:text-cyan-400 hover:bg-slate-800/60 transition">Inicio</a>
                 <a href="#institucion" class="px-4 py-2 rounded-full text-sm font-semibold hover:text-cyan-400 hover:bg-slate-800/60 transition">Galería I.E.</a>
@@ -138,7 +138,6 @@
                 <a href="#trabajos" class="px-4 py-2 rounded-full text-sm font-semibold hover:text-cyan-400 hover:bg-slate-800/60 transition">Proyectos</a>
                 <a href="#recepcion" class="px-4 py-2 rounded-full text-sm font-semibold hover:text-cyan-400 hover:bg-slate-800/60 transition">Entregar Tarea</a>
                 <a href="#juegos" class="px-4 py-2 rounded-full text-sm font-semibold text-yellow-400 hover:bg-slate-800/60 transition"><i class="fa-solid fa-gamepad mr-1"></i> MatePlay</a>
-                <a href="#buzon" class="px-4 py-2 rounded-full text-sm font-semibold hover:text-cyan-400 hover:bg-slate-800/60 transition">Buzón</a>
             </nav>
 
             <div class="flex items-center gap-3">
@@ -165,9 +164,10 @@
     </header>
 
     <main class="flex-grow">
-        <!-- Hero Section -->
+
+        <!-- Seccion Inicio-->
         <section id="inicio" class="relative pt-12 pb-20 overflow-hidden bg-gradient-glow">
-            <!-- Floating background math symbols -->
+            <!-- Simbolos Flotantes -->
             <div class="absolute inset-0 pointer-events-none opacity-20 flex justify-between px-10 text-6xl font-black text-purple-400 select-none">
                 <span class="animate-float top-10 relative">π</span>
                 <span class="animate-float relative top-40 text-cyan-400" style="animation-delay: 1s;">√x</span>
@@ -438,7 +438,7 @@
                                 <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-purple-500/30 text-purple-200 text-[10px] font-bold">Maqueta 3D</span>
                                 <i class="fa-solid fa-shapes text-6xl text-purple-400/60"></i>
                             </div>
-                            <span class="text-xs font-bold text-pink-400">3° Año "A"</span>
+                            <span class="text-xs font-bold text-pink-400">3° Año</span>
                             <h3 class="text-lg font-bold text-white mt-1">Demostración Visual del Teorema de Pitágoras</h3>
                             <p class="text-xs text-slate-400 mt-2">Proyecto con maquetas hidráulicas para comprobar a² + b² = c².</p>
                             <p class="text-xs text-slate-300 font-semibold mt-2"><i class="fa-solid fa-user-pen mr-1 text-cyan-400"></i> Alumno: Luis M. Torres</p>
@@ -458,7 +458,7 @@
                                 <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-cyan-500/30 text-cyan-200 text-[10px] font-bold">Estadística</span>
                                 <i class="fa-solid fa-chart-pie text-6xl text-cyan-400/60"></i>
                             </div>
-                            <span class="text-xs font-bold text-cyan-400">5° Año "B"</span>
+                            <span class="text-xs font-bold text-cyan-400">5° Año</span>
                             <h3 class="text-lg font-bold text-white mt-1">Estudio Estadístico de Productos Locales</h3>
                             <p class="text-xs text-slate-400 mt-2">Análisis de producción agrícola con gráficos circulares e histogramas.</p>
                             <p class="text-xs text-slate-300 font-semibold mt-2"><i class="fa-solid fa-user-pen mr-1 text-cyan-400"></i> Alumna: Camila R. Silva</p>
@@ -478,7 +478,7 @@
                                 <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-amber-500/30 text-amber-200 text-[10px] font-bold">Geometría</span>
                                 <i class="fa-solid fa-cubes text-6xl text-amber-400/60"></i>
                             </div>
-                            <span class="text-xs font-bold text-amber-400">1° Año "C"</span>
+                            <span class="text-xs font-bold text-amber-400">1° Año</span>
                             <h3 class="text-lg font-bold text-white mt-1">Sólidos Platónicos y Poliedros</h3>
                             <p class="text-xs text-slate-400 mt-2">Modelos a escala construidos con material reciclado.</p>
                             <p class="text-xs text-slate-300 font-semibold mt-2"><i class="fa-solid fa-user-pen mr-1 text-cyan-400"></i> Alumno: Mateo Fernandez</p>
@@ -495,82 +495,80 @@
         </section>
 
         <!-- Sección: Recepción de Trabajos Dejados -->
-        <section id="recepcion" class="py-16">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="glass-card rounded-3xl p-6 sm:p-10 border border-purple-500/30 relative overflow-hidden">
-                    <div class="absolute -top-24 -right-24 w-60 h-60 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Sección: Recepción de Trabajos Dejados -->
+<section id="recepcion" class="py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-purple-500/30 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-60 h-60 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
 
-                    <div class="text-center max-w-xl mx-auto mb-8 space-y-2">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-xl mx-auto shadow-lg shadow-cyan-500/20">
-                            <i class="fa-solid fa-file-arrow-up"></i>
-                        </div>
-                        <h2 class="font-display text-3xl font-black text-white">Módulo de Entrega Virtual</h2>
-                        <p class="text-slate-300 text-sm">
-                            Envía tus tareas, guías de práctica o maquetas digitales directamente a los profesores del área de matemática.
-                        </p>
-                    </div>
-
-                    <form id="homeworkForm" onsubmit="submitHomework(event)" class="space-y-5">
-                        <div class="grid sm:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Nombres y Apellidos *</label>
-                                <input type="text" required placeholder="Ej: Juan Pérez Garcia" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Grado y Sección *</label>
-                                <select required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
-                                    <option value="">Selecciona tu grado</option>
-                                    <option>1° Secundaria - Secc. A</option>
-                                    <option>1° Secundaria - Secc. B</option>
-                                    <option>2° Secundaria - Secc. A</option>
-                                    <option>2° Secundaria - Secc. B</option>
-                                    <option>3° Secundaria - Secc. A</option>
-                                    <option>4° Secundaria - Secc. A</option>
-                                    <option>5° Secundaria - Secc. A</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Profesor del Curso *</label>
-                                <select required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
-                                    <option value="">Selecciona el profesor</option>
-                                    <option>Prof. Ángel Ramos (Matemática 1° y 3°)</option>
-                                    <option>Prof. Rosa Mendoza (Matemática 2° y 4°)</option>
-                                    <option>Prof. Carlos Gutiérrez (Matemática 5°)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Título de la Tarea / Trabajo *</label>
-                                <input type="text" required placeholder="Ej: Ficha de Ecuaciones Cuadráticas" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
-                            </div>
-                        </div>
-
-                        <!-- Dropzone File Upload -->
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Adjuntar Archivo (PDF, DOCX, JPG, PNG) *</label>
-                            <div class="border-2 border-dashed border-slate-700 hover:border-purple-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-900/40" id="dropzone" onclick="document.getElementById('fileInput').click()">
-                                <input type="file" id="fileInput" class="hidden" required onchange="handleFileSelect(this)">
-                                <i class="fa-solid fa-cloud-arrow-up text-4xl text-purple-400 mb-2"></i>
-                                <p id="fileNameDisplay" class="text-sm font-semibold text-slate-300">Haz clic para seleccionar tu archivo o arrástralo aquí</p>
-                                <p class="text-xs text-slate-500 mt-1">Tamaño máximo recomendado: 25 MB</p>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Comentarios o Observaciones adicionales</label>
-                            <textarea rows="3" placeholder="Escribe alguna nota para tu profesor si es necesario..." class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-500 font-extrabold text-white text-base shadow-lg shadow-purple-600/30 hover:opacity-95 transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            Enviar Trabajo al Área de Matemática
-                        </button>
-                    </form>
+            <div class="text-center max-w-xl mx-auto mb-8 space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-xl mx-auto shadow-lg shadow-cyan-500/20">
+                    <i class="fa-solid fa-file-arrow-up"></i>
                 </div>
+                <h2 class="font-display text-3xl font-black text-white">Módulo de Entrega Virtual</h2>
+                <p class="text-slate-300 text-sm">
+                    Envía tus tareas, guías de práctica o maquetas digitales directamente a los profesores del área de matemática.
+                </p>
             </div>
-        </section>
+
+            <form id="homeworkForm" onsubmit="submitHomework(event)" class="space-y-5">
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Nombres y Apellidos *</label>
+                        <input type="text" id="studentName" required placeholder="Ej: Juan Pérez Garcia" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Grado y Sección *</label>
+                        <select id="studentGrade" required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
+                            <option value="">Selecciona tu grado</option>
+                            <option value="1sec">1° Secundaria</option>
+                            <option value="2sec">2° Secundaria</option>
+                            <option value="3sec">3° Secundaria</option>
+                            <option value="4sec">4° Secundaria - Secc. A</option>
+                            <option value="4sec">4° Secundaria - Secc. B</option>
+                            <option value="5sec">5° Secundaria</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Profesor del Curso *</label>
+                        <select id="teacherName" required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
+                            <option value="">Selecciona el profesor</option>
+                            <option value="Prof. Jose Chumacero">Prof. Jose Chumacero (Matemática)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Título de la Tarea / Trabajo *</label>
+                        <input type="text" id="workTitle" required placeholder="Ej: Ficha de Ecuaciones Cuadráticas" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
+                    </div>
+                </div>
+
+                <!-- Dropzone File Upload -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Adjuntar Archivo (PDF, DOCX, JPG, PNG) *</label>
+                    <div class="border-2 border-dashed border-slate-700 hover:border-purple-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-900/40" id="dropzone" onclick="document.getElementById('fileInput').click()">
+                        <input type="file" id="fileInput" class="hidden" required onchange="handleFileSelect(this)">
+                        <i class="fa-solid fa-cloud-arrow-up text-4xl text-purple-400 mb-2"></i>
+                        <p id="fileNameDisplay" class="text-sm font-semibold text-slate-300">Haz clic para seleccionar tu archivo o arrástralo aquí</p>
+                        <p class="text-xs text-slate-500 mt-1">Tamaño máximo recomendado: 25 MB</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Comentarios o Observaciones adicionales</label>
+                    <textarea id="workComments" rows="3" placeholder="Escribe alguna nota para tu profesor si es necesario..." class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-500 font-extrabold text-white text-base shadow-lg shadow-purple-600/30 hover:opacity-95 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Enviar Trabajo al Área de Matemática
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
 
         <!-- Sección: Zona de Juegos Matemáticos Interactivos -->
         <section id="juegos" class="py-16 bg-slate-900/80 border-t border-slate-800">
@@ -776,50 +774,6 @@
             </div>
         </section>
 
-        <!-- Sección: Buzón de Reclamos y Sugerencias -->
-        <section id="buzon" class="py-16">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-700 relative">
-                    <div class="text-center max-w-xl mx-auto mb-8 space-y-2">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-pink-500 flex items-center justify-center text-white text-xl mx-auto shadow-lg shadow-amber-500/20">
-                            <i class="fa-solid fa-box-archive"></i>
-                        </div>
-                        <h2 class="font-display text-3xl font-black text-white">Buzón de Sugerencias y Reclamos</h2>
-                        <p class="text-slate-300 text-sm">
-                            Tu opinión es fundamental para mejorar la enseñanza del área de matemática en nuestra institución.
-                        </p>
-                    </div>
-
-                    <form id="feedbackForm" onsubmit="submitFeedback(event)" class="space-y-5">
-                        <div class="grid sm:grid-cols-2 gap-5">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Nombre completo (Opcional)</label>
-                                <input type="text" placeholder="Ej: Anónimo o tu nombre" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Tipo de Mensaje *</label>
-                                <select required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
-                                    <option value="Sugerencia">Sugerencia Académica</option>
-                                    <option value="Reclamo">Reclamo o Inconformidad</option>
-                                    <option value="Consulta">Consulta sobre Clases / Exámenes</option>
-                                    <option value="Felicitacion">Felicitaciones al Área</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Detalle de tu mensaje *</label>
-                            <textarea required rows="4" placeholder="Explica detalladamente tu sugerencia, propuesta o inquietud..." class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 font-extrabold text-white text-base shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            Enviar Mensaje al Buzón
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
     </main>
 
     <!-- Footer -->
@@ -965,14 +919,70 @@
             }
         }
 
-        // Submit Homework Handler
+        // Guardar Trabajos subidos
         function submitHomework(e) {
             e.preventDefault();
+
+            // 1. Obtención de datos ingresados en el formulario
+            const nameInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Juan"]') || document.getElementById('studentName');
+            const gradeSelect = document.querySelectorAll('#homeworkForm select')[0] || document.getElementById('studentGrade');
+            const teacherSelect = document.querySelectorAll('#homeworkForm select')[1] || document.getElementById('teacherName');
+            const titleInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Ficha"]') || document.getElementById('workTitle');
+            const commentInput = document.querySelector('#homeworkForm textarea') || document.getElementById('workComments');
+
+            const name = nameInput ? nameInput.value : 'Estudiante';
+            const rawGrade = gradeSelect ? gradeSelect.value : '1° Secundaria';
+            const teacher = teacherSelect ? teacherSelect.value : 'Profesor';
+            const title = titleInput ? titleInput.value : 'Trabajo Entregado';
+            const comments = (commentInput && commentInput.value) ? commentInput.value : 'Trabajo enviado a través del Módulo Virtual.';
+
+            // Mapeo del grado a su clase CSS y etiqueta
+            let gradeClass = '1sec';
+            if (rawGrade.includes('2')) gradeClass = '2sec';
+            else if (rawGrade.includes('3')) gradeClass = '3sec';
+            else if (rawGrade.includes('4')) gradeClass = '4sec';
+            else if (rawGrade.includes('5')) gradeClass = '5sec';
+
+            const gradeLabel = gradeClass.replace('sec', '° Año');
+
+            // 2. Creación e inserción de la tarjeta en la Galería (#studentWorksGrid)
+            const newCard = document.createElement('div');
+            newCard.className = `work-card ${gradeClass} glass-card rounded-2xl p-5 relative flex flex-col justify-between`;
+            
+            newCard.innerHTML = `
+                <div>
+                    <div class="h-40 rounded-xl bg-gradient-to-br from-indigo-900 to-purple-900 flex items-center justify-center p-4 mb-4 relative overflow-hidden">
+                        <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-purple-500/30 text-purple-200 text-[10px] font-bold">Entrega Virtual</span>
+                        <i class="fa-solid fa-shapes text-6xl text-purple-400/60"></i>
+                    </div>
+                    <span class="text-xs font-bold text-pink-400">${gradeLabel}</span>
+                    <h3 class="text-lg font-bold text-white mt-1">${title}</h3>
+                    <p class="text-xs text-slate-400 mt-2">${comments}</p>
+                    <p class="text-xs text-slate-300 font-semibold mt-2">
+                        <i class="fa-solid fa-user-pen mr-1 text-cyan-400"></i> Alumno: ${name}
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+                    <button onclick="likeWork(this)" class="text-xs font-bold text-slate-400 hover:text-pink-400 flex items-center gap-1.5 transition">
+                        <i class="fa-regular fa-heart text-base"></i> <span class="likes-count">0</span> Me gusta
+                    </button>
+                    <span class="text-[11px] text-slate-500">${teacher}</span>
+                </div>
+            `;
+
+            const grid = document.getElementById('studentWorksGrid');
+            if (grid) {
+                grid.prepend(newCard);
+            }
+
+            // 3. Lógica original de la Ventana Modal (Código de Recepción)
             const code = 'MB-HW-' + Math.floor(100000 + Math.random() * 900000);
             document.getElementById('confirmTitle').innerText = "¡Trabajo Recibido!";
             document.getElementById('confirmBody').innerText = "Tu tarea fue registrada correctamente en la base de datos del área de matemática de la I.E. 0670.";
             document.getElementById('ticketCode').innerText = "Código de Recepción: " + code;
             document.getElementById('confirmModal').style.display = 'flex';
+
+            // 4. Reset del Formulario
             document.getElementById('homeworkForm').reset();
             document.getElementById('fileNameDisplay').innerText = "Haz clic para seleccionar tu archivo o arrástralo aquí";
         }
@@ -981,7 +991,7 @@
         function submitFeedback(e) {
             e.preventDefault();
             const code = 'MB-BUZON-' + Math.floor(1000 + Math.random() * 9000);
-            document.getElementById('confirmTitle').innerText = "¡Mensaje Registrado!";
+            document.getElementById('confirmTitle').innerText = "¡Trabajo Registrado!";
             document.getElementById('confirmBody').innerText = "Agradecemos tu aporte para seguir mejorando nuestro nivel académico.";
             document.getElementById('ticketCode').innerText = "Ticket de Atención: " + code;
             document.getElementById('confirmModal').style.display = 'flex';
