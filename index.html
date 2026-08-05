@@ -926,114 +926,163 @@
         const SUPABASE_KEY = 'sb_publishable_9tFL0HXU65uvdgQwx6IQxA_tBRjvqdC';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        // 1. Cargar trabajos guardados al abrir la página
-        document.addEventListener('DOMContentLoaded', loadTrabajos);
+// Variable global para capturar el archivo
+let selectedFile = null;
 
-        async function loadTrabajos() {
-            const { data: trabajos, error } = await supabaseClient
-                .from('trabajos')
-                .select('*')
-                .order('created_at', { ascending: false });
+function handleFileSelect(input) {
+    if (input.files && input.files[0]) {
+        selectedFile = input.files[0];
+        document.getElementById('fileNameDisplay').innerText = `Archivo seleccionado: ${selectedFile.name}`;
+    }
+}
 
-            if (error) {
-                console.error('Error al cargar trabajos:', error);
-                return;
-            }
+// 1. Cargar trabajos guardados
+document.addEventListener('DOMContentLoaded', loadTrabajos);
 
-            const grid = document.getElementById('studentWorksGrid');
-            if (!grid) return;
-            
-            // Limpiar trabajos previos para mostrar los de la BD
-            grid.innerHTML = '';
+async function loadTrabajos() {
+    const { data: trabajos, error } = await supabaseClient
+        .from('trabajos')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-            trabajos.forEach(trabajo => {
-                renderCard(trabajo);
-            });
+    if (error) {
+        console.error('Error al cargar trabajos:', error);
+        return;
+    }
+
+    const grid = document.getElementById('studentWorksGrid');
+    if (!grid) return;
+    
+    grid.innerHTML = '';
+
+    trabajos.forEach(trabajo => {
+        renderCard(trabajo);
+    });
+}
+
+// 2. Renderizar tarjeta con botón de descarga
+function renderCard(data) {
+    let gradeClass = '1sec';
+    if (data.grado.includes('2')) gradeClass = '2sec';
+    else if (data.grado.includes('3')) gradeClass = '3sec';
+    else if (data.grado.includes('4')) gradeClass = '4sec';
+    else if (data.grado.includes('5')) gradeClass = '5sec';
+
+    const gradeLabel = gradeClass.replace('sec', '° Año');
+
+    // Generar botón de archivo si existe la URL
+    const fileButtonHTML = data.archivo_url 
+        ? `<a href="${data.archivo_url}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 text-xs font-semibold transition border border-purple-500/30">
+            <i class="fa-solid fa-paperclip"></i> Ver / Descargar Adjunto
+           </a>`
+        : '';
+
+    const card = document.createElement('div');
+    card.className = `work-card ${gradeClass} glass-card rounded-2xl p-5 relative flex flex-col justify-between`;
+    
+    card.innerHTML = `
+        <div>
+            <div class="h-40 rounded-xl bg-gradient-to-br from-indigo-900 to-purple-900 flex items-center justify-center p-4 mb-4 relative overflow-hidden">
+                <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-purple-500/30 text-purple-200 text-[10px] font-bold">Entrega Virtual</span>
+                <i class="fa-solid fa-shapes text-6xl text-purple-400/60"></i>
+            </div>
+            <span class="text-xs font-bold text-pink-400">${gradeLabel}</span>
+            <h3 class="text-lg font-bold text-white mt-1">${data.titulo}</h3>
+            <p class="text-xs text-slate-400 mt-2">${data.comentarios}</p>
+            ${fileButtonHTML}
+            <p class="text-xs text-slate-300 font-semibold mt-3">
+                <i class="fa-solid fa-user-pen mr-1 text-cyan-400"></i> Alumno: ${data.nombre}
+            </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+            <button onclick="likeWork(this)" class="text-xs font-bold text-slate-400 hover:text-pink-400 flex items-center gap-1.5 transition">
+                <i class="fa-regular fa-heart text-base"></i> <span class="likes-count">0</span> Me gusta
+            </button>
+            <span class="text-[11px] text-slate-500">${data.profesor}</span>
+        </div>
+    `;
+
+    document.getElementById('studentWorksGrid').prepend(card);
+}
+
+// 3. Subir archivo + guardar datos
+async function submitHomework(e) {
+    e.preventDefault();
+
+    const fileInput = document.getElementById('fileInput');
+    const file = (fileInput && fileInput.files[0]) ? fileInput.files[0] : selectedFile;
+
+    let filePublicUrl = null;
+
+    // Subir el archivo si fue seleccionado
+    if (file) {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+        const filePath = `entregas/${fileName}`;
+
+        const { data: uploadData, error: uploadError } = await supabaseClient
+            .storage
+            .from('trabajos-archivos')
+            .upload(filePath, file);
+
+        if (uploadError) {
+            alert('Error al subir el archivo adjunto.');
+            console.error(uploadError);
+            return;
         }
 
-        // 2. Función para renderizar tarjetas
-        function renderCard(data) {
-            let gradeClass = '1sec';
-            if (data.grado.includes('2')) gradeClass = '2sec';
-            else if (data.grado.includes('3')) gradeClass = '3sec';
-            else if (data.grado.includes('4')) gradeClass = '4sec';
-            else if (data.grado.includes('5')) gradeClass = '5sec';
+        // Obtener URL Pública del archivo
+        const { data: urlData } = supabaseClient
+            .storage
+            .from('trabajos-archivos')
+            .getPublicUrl(filePath);
 
-            const gradeLabel = gradeClass.replace('sec', '° Año');
+        filePublicUrl = urlData.publicUrl;
+    }
 
-            const card = document.createElement('div');
-            card.className = `work-card ${gradeClass} glass-card rounded-2xl p-5 relative flex flex-col justify-between`;
-            
-            card.innerHTML = `
-                <div>
-                    <div class="h-40 rounded-xl bg-gradient-to-br from-indigo-900 to-purple-900 flex items-center justify-center p-4 mb-4 relative overflow-hidden">
-                        <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-purple-500/30 text-purple-200 text-[10px] font-bold">Entrega Virtual</span>
-                        <i class="fa-solid fa-shapes text-6xl text-purple-400/60"></i>
-                    </div>
-                    <span class="text-xs font-bold text-pink-400">${gradeLabel}</span>
-                    <h3 class="text-lg font-bold text-white mt-1">${data.titulo}</h3>
-                    <p class="text-xs text-slate-400 mt-2">${data.comentarios}</p>
-                    <p class="text-xs text-slate-300 font-semibold mt-2">
-                        <i class="fa-solid fa-user-pen mr-1 text-cyan-400"></i> Alumno: ${data.nombre}
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                    <button onclick="likeWork(this)" class="text-xs font-bold text-slate-400 hover:text-pink-400 flex items-center gap-1.5 transition">
-                        <i class="fa-regular fa-heart text-base"></i> <span class="likes-count">0</span> Me gusta
-                    </button>
-                    <span class="text-[11px] text-slate-500">${data.profesor}</span>
-                </div>
-            `;
+    const nameInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Juan"]') || document.getElementById('studentName');
+    const gradeSelect = document.querySelectorAll('#homeworkForm select')[0] || document.getElementById('studentGrade');
+    const teacherSelect = document.querySelectorAll('#homeworkForm select')[1] || document.getElementById('teacherName');
+    const titleInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Ficha"]') || document.getElementById('workTitle');
+    const commentInput = document.querySelector('#homeworkForm textarea') || document.getElementById('workComments');
 
-            document.getElementById('studentWorksGrid').appendChild(card);
-        }
+    const newTrabajo = {
+        nombre: nameInput ? nameInput.value : 'Estudiante',
+        grado: gradeSelect ? gradeSelect.value : '1° Secundaria',
+        profesor: teacherSelect ? teacherSelect.value : 'Profesor',
+        titulo: titleInput ? titleInput.value : 'Trabajo Entregado',
+        comentarios: (commentInput && commentInput.value) ? commentInput.value : 'Trabajo enviado a través del Módulo Virtual.',
+        archivo_url: filePublicUrl
+    };
 
-        // 3. Modificar submitHomework para guardar en Supabase
-        async function submitHomework(e) {
-            e.preventDefault();
+    // Guardar registro en la Base de Datos
+    const { data, error } = await supabaseClient
+        .from('trabajos')
+        .insert([newTrabajo])
+        .select();
 
-            const nameInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Juan"]') || document.getElementById('studentName');
-            const gradeSelect = document.querySelectorAll('#homeworkForm select')[0] || document.getElementById('studentGrade');
-            const teacherSelect = document.querySelectorAll('#homeworkForm select')[1] || document.getElementById('teacherName');
-            const titleInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Ficha"]') || document.getElementById('workTitle');
-            const commentInput = document.querySelector('#homeworkForm textarea') || document.getElementById('workComments');
+    if (error) {
+        alert('Ocurrió un error al guardar el trabajo.');
+        console.error(error);
+        return;
+    }
 
-            const newTrabajo = {
-                nombre: nameInput ? nameInput.value : 'Estudiante',
-                grado: gradeSelect ? gradeSelect.value : '1° Secundaria',
-                profesor: teacherSelect ? teacherSelect.value : 'Profesor',
-                titulo: titleInput ? titleInput.value : 'Trabajo Entregado',
-                comentarios: (commentInput && commentInput.value) ? commentInput.value : 'Trabajo enviado a través del Módulo Virtual.'
-            };
+    if (data && data.length > 0) {
+        renderCard(data[0]);
+    }
 
-            // Guardar en la base de datos de Supabase
-            const { data, error } = await supabaseClient
-                .from('trabajos')
-                .insert([newTrabajo])
-                .select();
+    // Mostrar ventana modal con el código de confirmación
+    const code = 'MB-HW-' + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('confirmTitle').innerText = "¡Trabajo Recibido!";
+    document.getElementById('confirmBody').innerText = "Tu tarea fue registrada correctamente en la base de datos del área de matemática de la I.E. 0670.";
+    document.getElementById('ticketCode').innerText = "Código de Recepción: " + code;
+    document.getElementById('confirmModal').style.display = 'flex';
 
-            if (error) {
-                alert('Ocurrió un error al guardar el trabajo.');
-                console.error(error);
-                return;
-            }
-
-            // Insertar en la pantalla
-            if (data && data.length > 0) {
-                renderCard(data[0]);
-            }
-
-            // Ventana Modal (Código de Recepción)
-            const code = 'MB-HW-' + Math.floor(100000 + Math.random() * 900000);
-            document.getElementById('confirmTitle').innerText = "¡Trabajo Recibido!";
-            document.getElementById('confirmBody').innerText = "Tu tarea fue registrada correctamente en la base de datos del área de matemática de la I.E. 0670.";
-            document.getElementById('ticketCode').innerText = "Código de Recepción: " + code;
-            document.getElementById('confirmModal').style.display = 'flex';
-
-            // Resetear formulario
-            document.getElementById('homeworkForm').reset();
-            document.getElementById('fileNameDisplay').innerText = "Haz clic para seleccionar tu archivo o arrástralo aquí";
-        }// Termino de guardar Trabajos
+    // Resetear el formulario
+    document.getElementById('homeworkForm').reset();
+    document.getElementById('fileNameDisplay').innerText = "Haz clic para seleccionar tu archivo o arrástralo aquí";
+    selectedFile = null;
+}// Termino de guardar Trabajos
 
 
 
