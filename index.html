@@ -598,6 +598,9 @@
                     <button onclick="switchGame('cubo')" id="tab-cubo" class="game-tab-btn px-6 py-3 rounded-2xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-2">
                         <i class="fa-solid fa-cube"></i> Cubo Mágico & Cuadro
                     </button>
+                    <button onclick="switchGame('snake')" id="tab-snake" class="game-tab-btn px-6 py-3 rounded-2xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-2">
+                        <i class="fa-solid fa-staff-snake"></i> Serpiente
+                    </button>
                 </div>
 
                 <!-- Game Container Wrapper -->
@@ -771,6 +774,44 @@
                         </div>
                     </div>
 
+                    <!-- JUEGO 5: Juego de la Serpiente -->
+                    <div id="game-snake" class="game-panel hidden space-y-6">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                            <div>
+                                <h3 class="text-2xl font-black text-white">Juego de la Serpiente</h3>
+                                <p class="text-xs text-slate-400">Atrapa los alimentos para sumar puntos y pon a prueba tus reflejos.</p>
+                            </div>
+                            <div class="text-xs font-bold text-pink-400 bg-slate-900 px-4 py-2 rounded-xl border border-slate-800">
+                                Puntaje: <span id="snakeScore" class="text-white text-sm ml-1">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Canvas y Contenedor -->
+                        <div class="flex flex-col items-center">
+                            <div id="snakeContainer" class="relative w-full max-w-md flex justify-center items-center bg-slate-900 rounded-2xl p-4 border border-slate-800 shadow-xl">
+                                <canvas id="snakeCanvas" width="320" height="320" class="bg-slate-950 rounded-xl border border-slate-800 shadow-inner"></canvas>
+                                
+                                <!-- Modal / Overlay de Inicio y Game Over -->
+                                <div id="snakeOverlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center">
+                                    <h4 id="snakeMessageTitle" class="text-2xl font-black text-white mb-2">¡Juego de la Serpiente!</h4>
+                                    <p id="snakeMessageSub" class="text-xs text-slate-400 mb-6 max-w-xs">Usa las flechas del teclado o los botones en pantalla para dirigir la serpiente.</p>
+                                    <button onclick="startSnakeGame()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 font-bold text-xs text-white shadow-lg hover:scale-105 active:scale-95 transition">
+                                        ¡Comenzar Juego!
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Botones de Control para Móviles / Tablets -->
+                            <div class="grid grid-cols-3 gap-2 mt-4 w-48 md:hidden">
+                                <div></div>
+                                <button onclick="setSnakeDirection('UP')" class="p-3 bg-slate-800 text-white rounded-xl text-center active:bg-pink-600 font-bold shadow">▲</button>
+                                <div></div>
+                                <button onclick="setSnakeDirection('LEFT')" class="p-3 bg-slate-800 text-white rounded-xl text-center active:bg-pink-600 font-bold shadow">◄</button>
+                                <button onclick="setSnakeDirection('DOWN')" class="p-3 bg-slate-800 text-white rounded-xl text-center active:bg-pink-600 font-bold shadow">▼</button>
+                                <button onclick="setSnakeDirection('RIGHT')" class="p-3 bg-slate-800 text-white rounded-xl text-center active:bg-pink-600 font-bold shadow">►</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -847,6 +888,188 @@
     </div>
 
     <!-- JavaScript Code -->
+    <script>
+// ==========================================
+// JUEGO 5: LÓGICA DE LA SERPIENTE (SNAKE)
+// ==========================================
+let snakeCanvas = null;
+let snakeCtx = null;
+let snakeGameInterval = null;
+const snakeGridSize = 16;
+let snakeBody = [];
+let snakeFood = { x: 0, y: 0 };
+let snakeDx = snakeGridSize;
+let snakeDy = 0;
+let snakeScore = 0;
+let isSnakeChangingDirection = false;
+
+function initSnakeGame() {
+    snakeCanvas = document.getElementById('snakeCanvas');
+    if (snakeCanvas) {
+        snakeCtx = snakeCanvas.getContext('2d');
+        drawSnakeBackground();
+    }
+}
+
+function drawSnakeBackground() {
+    if (!snakeCtx || !snakeCanvas) return;
+    snakeCtx.fillStyle = '#020617';
+    snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+}
+
+function startSnakeGame() {
+    // Asegurar que el canvas y el contexto existan
+    if (!snakeCanvas || !snakeCtx) {
+        initSnakeGame();
+    }
+    if (!snakeCanvas || !snakeCtx) return;
+
+    // Ocultar el overlay de inicio/game over
+    const overlay = document.getElementById('snakeOverlay');
+    if (overlay) overlay.classList.add('hidden');
+
+    // Resetear variables de juego
+    snakeBody = [
+        { x: 160, y: 160 },
+        { x: 144, y: 160 },
+        { x: 128, y: 160 }
+    ];
+    snakeDx = snakeGridSize;
+    snakeDy = 0;
+    snakeScore = 0;
+    
+    const scoreEl = document.getElementById('snakeScore');
+    if (scoreEl) scoreEl.innerText = snakeScore;
+
+    spawnSnakeFood();
+
+    // Iniciar el bucle de movimiento
+    if (snakeGameInterval) clearInterval(snakeGameInterval);
+    snakeGameInterval = setInterval(updateSnakeGame, 100);
+
+    // Controles de teclado
+    window.removeEventListener('keydown', handleSnakeKeyPress);
+    window.addEventListener('keydown', handleSnakeKeyPress);
+}
+
+function stopSnakeGame() {
+    if (snakeGameInterval) {
+        clearInterval(snakeGameInterval);
+        snakeGameInterval = null;
+    }
+    window.removeEventListener('keydown', handleSnakeKeyPress);
+}
+
+function spawnSnakeFood() {
+    if (!snakeCanvas) return;
+    snakeFood.x = Math.floor(Math.random() * (snakeCanvas.width / snakeGridSize)) * snakeGridSize;
+    snakeFood.y = Math.floor(Math.random() * (snakeCanvas.height / snakeGridSize)) * snakeGridSize;
+
+    snakeBody.forEach(part => {
+        if (part.x === snakeFood.x && part.y === snakeFood.y) {
+            spawnSnakeFood();
+        }
+    });
+}
+
+function updateSnakeGame() {
+    if (!snakeCanvas || !snakeCtx) return;
+    isSnakeChangingDirection = false;
+
+    const head = { x: snakeBody[0].x + snakeDx, y: snakeBody[0].y + snakeDy };
+
+    // Colisión con paredes
+    if (head.x < 0 || head.x >= snakeCanvas.width || head.y < 0 || head.y >= snakeCanvas.height) {
+        return gameOverSnake();
+    }
+
+    // Colisión con el cuerpo
+    for (let i = 0; i < snakeBody.length; i++) {
+        if (head.x === snakeBody[i].x && head.y === snakeBody[i].y) {
+            return gameOverSnake();
+        }
+    }
+
+    snakeBody.unshift(head);
+
+    // Comer alimento
+    if (head.x === snakeFood.x && head.y === snakeFood.y) {
+        snakeScore += 10;
+        const scoreEl = document.getElementById('snakeScore');
+        if (scoreEl) scoreEl.innerText = snakeScore;
+        spawnSnakeFood();
+    } else {
+        snakeBody.pop();
+    }
+
+    drawSnakeGame();
+}
+
+function drawSnakeGame() {
+    if (!snakeCtx || !snakeCanvas) return;
+
+    // Fondo
+    snakeCtx.fillStyle = '#020617';
+    snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+    // Manzana / Alimento
+    snakeCtx.fillStyle = '#ec4899';
+    snakeCtx.shadowColor = '#ec4899';
+    snakeCtx.shadowBlur = 8;
+    snakeCtx.beginPath();
+    snakeCtx.arc(snakeFood.x + snakeGridSize / 2, snakeFood.y + snakeGridSize / 2, snakeGridSize / 2 - 1, 0, Math.PI * 2);
+    snakeCtx.fill();
+    snakeCtx.shadowBlur = 0;
+
+    // Serpiente
+    snakeBody.forEach((part, index) => {
+        snakeCtx.fillStyle = index === 0 ? '#a855f7' : '#7e22ce';
+        snakeCtx.fillRect(part.x + 1, part.y + 1, snakeGridSize - 2, snakeGridSize - 2);
+    });
+}
+
+function handleSnakeKeyPress(e) {
+    if (isSnakeChangingDirection) return;
+
+    const key = e.key;
+    const goingUp = snakeDy === -snakeGridSize;
+    const goingDown = snakeDy === snakeGridSize;
+    const goingRight = snakeDx === snakeGridSize;
+    const goingLeft = snakeDx === -snakeGridSize;
+
+    if ((key === 'ArrowLeft' || key === 'a' || key === 'A') && !goingRight) setSnakeDirection('LEFT');
+    else if ((key === 'ArrowUp' || key === 'w' || key === 'W') && !goingDown) setSnakeDirection('UP');
+    else if ((key === 'ArrowRight' || key === 'd' || key === 'D') && !goingLeft) setSnakeDirection('RIGHT');
+    else if ((key === 'ArrowDown' || key === 's' || key === 'S') && !goingUp) setSnakeDirection('DOWN');
+}
+
+function setSnakeDirection(dir) {
+    if (isSnakeChangingDirection) return;
+
+    const goingUp = snakeDy === -snakeGridSize;
+    const goingDown = snakeDy === snakeGridSize;
+    const goingRight = snakeDx === snakeGridSize;
+    const goingLeft = snakeDx === -snakeGridSize;
+
+    if (dir === 'LEFT' && !goingRight) { snakeDx = -snakeGridSize; snakeDy = 0; }
+    if (dir === 'UP' && !goingDown) { snakeDx = 0; snakeDy = -snakeGridSize; }
+    if (dir === 'RIGHT' && !goingLeft) { snakeDx = snakeGridSize; snakeDy = 0; }
+    if (dir === 'DOWN' && !goingUp) { snakeDx = 0; snakeDy = gridSize = snakeGridSize; }
+
+    isSnakeChangingDirection = true;
+}
+
+function gameOverSnake() {
+    stopSnakeGame();
+    const title = document.getElementById('snakeMessageTitle');
+    const sub = document.getElementById('snakeMessageSub');
+    const overlay = document.getElementById('snakeOverlay');
+
+    if (title) title.innerText = "¡Game Over!";
+    if (sub) sub.innerText = `Lograste hacer ${snakeScore} puntos.`;
+    if (overlay) overlay.classList.remove('hidden');
+}
+    </script>
     <script>
         // Mobile Navigation Toggle
         document.getElementById('mobileMenuBtn').addEventListener('click', () => {
