@@ -496,80 +496,80 @@
         </section>
 
         <!-- Sección: Recepción de Trabajos Dejados -->
-<!-- Sección: Recepción de Trabajos Dejados -->
-<section id="recepcion" class="py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-purple-500/30 relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-60 h-60 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <!-- Sección: Recepción de Trabajos Dejados -->
+        <section id="recepcion" class="py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card rounded-3xl p-6 sm:p-10 border border-purple-500/30 relative overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-60 h-60 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="text-center max-w-xl mx-auto mb-8 space-y-2">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-xl mx-auto shadow-lg shadow-cyan-500/20">
-                    <i class="fa-solid fa-file-arrow-up"></i>
+                    <div class="text-center max-w-xl mx-auto mb-8 space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-xl mx-auto shadow-lg shadow-cyan-500/20">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                        </div>
+                        <h2 class="font-display text-3xl font-black text-white">Módulo de Entrega Virtual</h2>
+                        <p class="text-slate-300 text-sm">
+                            Envía tus tareas, guías de práctica o maquetas digitales directamente a los profesores del área de matemática.
+                        </p>
+                    </div>
+
+                    <form id="homeworkForm" onsubmit="submitHomework(event)" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Nombres y Apellidos *</label>
+                                <input type="text" id="studentName" required placeholder="Ej: Juan Pérez Garcia" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Grado y Sección *</label>
+                                <select id="studentGrade" required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
+                                    <option value="">Selecciona tu grado</option>
+                                    <option value="1sec">1° Secundaria</option>
+                                    <option value="2sec">2° Secundaria</option>
+                                    <option value="3sec">3° Secundaria</option>
+                                    <option value="4sec">4° Secundaria - Secc. A</option>
+                                    <option value="4sec">4° Secundaria - Secc. B</option>
+                                    <option value="5sec">5° Secundaria</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Profesor del Curso *</label>
+                                <select id="teacherName" required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
+                                    <option value="">Selecciona el profesor</option>
+                                    <option value="Prof. Jose Chumacero">Prof. Jose Chumacero (Matemática)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Título de la Tarea / Trabajo *</label>
+                                <input type="text" id="workTitle" required placeholder="Ej: Ficha de Ecuaciones Cuadráticas" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
+                            </div>
+                        </div>
+
+                        <!-- Dropzone File Upload -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Adjuntar Archivo (PDF, DOCX, JPG, PNG) *</label>
+                            <div class="border-2 border-dashed border-slate-700 hover:border-purple-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-900/40" id="dropzone" onclick="document.getElementById('fileInput').click()">
+                                <input type="file" id="fileInput" class="hidden" required onchange="handleFileSelect(this)">
+                                <i class="fa-solid fa-cloud-arrow-up text-4xl text-purple-400 mb-2"></i>
+                                <p id="fileNameDisplay" class="text-sm font-semibold text-slate-300">Haz clic para seleccionar tu archivo o arrástralo aquí</p>
+                                <p class="text-xs text-slate-500 mt-1">Tamaño máximo recomendado: 25 MB</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Comentarios o Observaciones adicionales</label>
+                            <textarea id="workComments" rows="3" placeholder="Escribe alguna nota para tu profesor si es necesario..." class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-500 font-extrabold text-white text-base shadow-lg shadow-purple-600/30 hover:opacity-95 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Enviar Trabajo al Área de Matemática
+                        </button>
+                    </form>
                 </div>
-                <h2 class="font-display text-3xl font-black text-white">Módulo de Entrega Virtual</h2>
-                <p class="text-slate-300 text-sm">
-                    Envía tus tareas, guías de práctica o maquetas digitales directamente a los profesores del área de matemática.
-                </p>
             </div>
-
-            <form id="homeworkForm" onsubmit="submitHomework(event)" class="space-y-5">
-                <div class="grid sm:grid-cols-2 gap-5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Nombres y Apellidos *</label>
-                        <input type="text" id="studentName" required placeholder="Ej: Juan Pérez Garcia" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Grado y Sección *</label>
-                        <select id="studentGrade" required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
-                            <option value="">Selecciona tu grado</option>
-                            <option value="1sec">1° Secundaria</option>
-                            <option value="2sec">2° Secundaria</option>
-                            <option value="3sec">3° Secundaria</option>
-                            <option value="4sec">4° Secundaria - Secc. A</option>
-                            <option value="4sec">4° Secundaria - Secc. B</option>
-                            <option value="5sec">5° Secundaria</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Profesor del Curso *</label>
-                        <select id="teacherName" required class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white bg-slate-900">
-                            <option value="">Selecciona el profesor</option>
-                            <option value="Prof. Jose Chumacero">Prof. Jose Chumacero (Matemática)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Título de la Tarea / Trabajo *</label>
-                        <input type="text" id="workTitle" required placeholder="Ej: Ficha de Ecuaciones Cuadráticas" class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500">
-                    </div>
-                </div>
-
-                <!-- Dropzone File Upload -->
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Adjuntar Archivo (PDF, DOCX, JPG, PNG) *</label>
-                    <div class="border-2 border-dashed border-slate-700 hover:border-purple-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-900/40" id="dropzone" onclick="document.getElementById('fileInput').click()">
-                        <input type="file" id="fileInput" class="hidden" required onchange="handleFileSelect(this)">
-                        <i class="fa-solid fa-cloud-arrow-up text-4xl text-purple-400 mb-2"></i>
-                        <p id="fileNameDisplay" class="text-sm font-semibold text-slate-300">Haz clic para seleccionar tu archivo o arrástralo aquí</p>
-                        <p class="text-xs text-slate-500 mt-1">Tamaño máximo recomendado: 25 MB</p>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Comentarios o Observaciones adicionales</label>
-                    <textarea id="workComments" rows="3" placeholder="Escribe alguna nota para tu profesor si es necesario..." class="w-full px-4 py-3 rounded-xl glass-input text-sm text-white placeholder-slate-500"></textarea>
-                </div>
-
-                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-500 font-extrabold text-white text-base shadow-lg shadow-purple-600/30 hover:opacity-95 transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    Enviar Trabajo al Área de Matemática
-                </button>
-            </form>
-        </div>
-    </div>
-</section>
+        </section>
 
         <!-- Sección: Zona de Juegos Matemáticos Interactivos -->
         <section id="juegos" class="py-16 bg-slate-900/80 border-t border-slate-800">
@@ -1428,62 +1428,108 @@ async function submitHomework(e) {
             }
         }
 
+        // Codigo de los cubos
         function toggleCubeMode(mode) {
             document.getElementById('mode-cuadro').classList.add('hidden');
             document.getElementById('mode-cubo3d').classList.add('hidden');
+            
+            // Cambiar estilos de los botones activados
+            const btnCuadro = document.getElementById('subtab-cuadro');
+            const btnCubo = document.getElementById('subtab-cubo3d');
+            if (btnCuadro && btnCubo) {
+                if (mode === 'cuadro') {
+                    btnCuadro.className = "px-4 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white";
+                    btnCubo.className = "px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300";
+                } else {
+                    btnCubo.className = "px-4 py-2 rounded-xl text-xs font-bold bg-pink-600 text-white";
+                    btnCuadro.className = "px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300";
+                }
+            }
+
             document.getElementById('mode-' + mode).classList.remove('hidden');
-            if(mode === 'cubo3d') initThreeCube();
+
+            // Esperar a que el elemento sea visible antes de renderizar Three.js
+            if (mode === 'cubo3d') {
+                setTimeout(() => {
+                    initThreeCube();
+                }, 50);
+            }
         }
 
         // Three.js 3D Rubik Cube Simulation
         let cubeRenderer, cubeScene, cubeCamera, mainCubeGroup;
+
         function initThreeCube() {
             const container = document.getElementById('threeCubeContainer');
-            if(cubeRenderer) return; // already initialized
+            if (!container || typeof THREE === 'undefined') return;
 
+            const w = container.clientWidth || 300;
+            const h = container.clientHeight || 320;
+
+            // Si ya existe el renderer, solo redimensionamos y ajustamos la cámara
+            if (cubeRenderer) {
+                cubeCamera.aspect = w / h;
+                cubeCamera.updateProjectionMatrix();
+                cubeRenderer.setSize(w, h);
+                return;
+            }
+
+            // Inicializar Escena y Cámara
             cubeScene = new THREE.Scene();
-            cubeCamera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+            cubeCamera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
             cubeCamera.position.set(4, 4, 6);
             cubeCamera.lookAt(0, 0, 0);
 
+            // Renderer
             cubeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            cubeRenderer.setSize(container.clientWidth, container.clientHeight);
+            cubeRenderer.setSize(w, h);
+            cubeRenderer.setPixelRatio(window.devicePixelRatio);
+            container.innerHTML = ''; 
             container.appendChild(cubeRenderer.domElement);
 
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+            // Iluminación
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
             cubeScene.add(ambientLight);
 
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+            dirLight.position.set(5, 10, 7);
+            cubeScene.add(dirLight);
+
+            // Crear grupo de cubos
             mainCubeGroup = new THREE.Group();
-            
-            // Create 3x3 small cubes
             const colors = [0xec4899, 0x7c3aed, 0x06b6d4, 0xf59e0b, 0x10b981, 0xffffff];
-            for(let x=-1; x<=1; x++) {
-                for(let y=-1; y<=1; y++) {
-                    for(let z=-1; z<=1; z++) {
+
+            for (let x = -1; x <= 1; x++) {
+                for (let y = -1; y <= 1; y++) {
+                    for (let z = -1; z <= 1; z++) {
                         const geom = new THREE.BoxGeometry(0.9, 0.9, 0.9);
-                        const materials = colors.map(c => new THREE.MeshBasicMaterial({ color: c }));
+                        const materials = colors.map(c => new THREE.MeshLambertMaterial({ color: c }));
                         const mesh = new THREE.Mesh(geom, materials);
-                        mesh.position.set(x, y, z);
+                        mesh.position.set(x * 0.95, y * 0.95, z * 0.95);
                         mainCubeGroup.add(mesh);
                     }
                 }
             }
             cubeScene.add(mainCubeGroup);
 
+            // Animación de rotación
             function animateCube() {
                 requestAnimationFrame(animateCube);
-                mainCubeGroup.rotation.x += 0.005;
-                mainCubeGroup.rotation.y += 0.01;
+                if (mainCubeGroup) {
+                    mainCubeGroup.rotation.x += 0.005;
+                    mainCubeGroup.rotation.y += 0.01;
+                }
                 cubeRenderer.render(cubeScene, cubeCamera);
             }
+
             animateCube();
         }
 
         // Initialize games on window load
         window.onload = function() {
-            initWordSearch();
-            initCrossword();
-            initMagicSquare();
+            if (typeof initWordSearch === 'function') initWordSearch();
+            if (typeof initCrossword === 'function') initCrossword();
+            if (typeof initMagicSquare === 'function') initMagicSquare();
         };
     </script>
 </body>
