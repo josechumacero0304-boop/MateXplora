@@ -1448,7 +1448,7 @@ async function submitHomework(e) {
 
             document.getElementById('mode-' + mode).classList.remove('hidden');
 
-            // Esperar a que el elemento sea visible antes de renderizar Three.js
+            // Esperar a que el elemento sea visible antes de renderizar
             if (mode === 'cubo3d') {
                 setTimeout(() => {
                     initThreeCube();
@@ -1458,6 +1458,8 @@ async function submitHomework(e) {
 
         // Three.js 3D Rubik Cube Simulation
         let cubeRenderer, cubeScene, cubeCamera, mainCubeGroup;
+        let isDraggingCube = false;
+        let previousMousePos = { x: 0, y: 0 };
 
         function initThreeCube() {
             const container = document.getElementById('threeCubeContainer');
@@ -1466,7 +1468,7 @@ async function submitHomework(e) {
             const w = container.clientWidth || 300;
             const h = container.clientHeight || 320;
 
-            // Si ya existe el renderer, solo redimensionamos y ajustamos la cámara
+            // Si ya existe el renderer, redimensionamos
             if (cubeRenderer) {
                 cubeCamera.aspect = w / h;
                 cubeCamera.updateProjectionMatrix();
@@ -1512,12 +1514,51 @@ async function submitHomework(e) {
             }
             cubeScene.add(mainCubeGroup);
 
-            // Animación de rotación
+            // --- INTERACCIÓN CON MOUSE Y PANTALLA TÁCTIL ---
+            const domEl = cubeRenderer.domElement;
+            domEl.style.cursor = 'grab';
+
+            const startDrag = (x, y) => {
+                isDraggingCube = true;
+                previousMousePos = { x, y };
+                domEl.style.cursor = 'grabbing';
+            };
+
+            const moveDrag = (x, y) => {
+                if (!isDraggingCube || !mainCubeGroup) return;
+                const deltaX = x - previousMousePos.x;
+                const deltaY = y - previousMousePos.y;
+
+                mainCubeGroup.rotation.y += deltaX * 0.01;
+                mainCubeGroup.rotation.x += deltaY * 0.01;
+
+                previousMousePos = { x, y };
+            };
+
+            const stopDrag = () => {
+                isDraggingCube = false;
+                if (domEl) domEl.style.cursor = 'grab';
+            };
+
+            // Eventos de Mouse
+            domEl.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+            window.addEventListener('mouseup', stopDrag);
+
+            // Eventos Táctiles (Celulares y Tablets)
+            domEl.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+            });
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+            });
+            window.addEventListener('touchend', stopDrag);
+
+            // Animación de rotación continua (cuando no se arrastra)
             function animateCube() {
                 requestAnimationFrame(animateCube);
-                if (mainCubeGroup) {
-                    mainCubeGroup.rotation.x += 0.005;
-                    mainCubeGroup.rotation.y += 0.01;
+                if (!isDraggingCube && mainCubeGroup) {
+                    mainCubeGroup.rotation.y += 0.003;
                 }
                 cubeRenderer.render(cubeScene, cubeCamera);
             }
