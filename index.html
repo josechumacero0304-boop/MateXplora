@@ -785,7 +785,7 @@
                                 <p class="text-xs text-slate-400">Puntaje actual: <span id="snakeScore" class="font-bold text-pink-400">0</span> pts</p>
                             </div>
                             <!-- Botón Pantalla Completa (Solo PC) -->
-                            <button onclick="toggleSnakeFullscreen()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs flex items-center gap-2 transition">
+                            <button onclick="toggleSnakeFullscreen()" class="hidden sm:flex px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs items-center gap-2 transition">
                                 <i class="fa-solid fa-expand"></i> Pantalla Completa
                             </button>
                         </div>
@@ -798,7 +798,7 @@
                                 
                                 <!-- Lienzo del Juego (Canvas + Overlay) -->
                                 <div id="snakeGameContainer" class="relative aspect-square w-full max-w-[400px] mx-auto bg-slate-900 rounded-2xl border-2 border-slate-700 overflow-hidden shadow-2xl flex items-center justify-center mb-4">
-                                    <canvas id="snakeCanvas" width="400" height="400" class="block bg-white rounded-xl shadow-inner"></canvas>
+                                    <canvas id="snakeCanvas" width="400" height="400" class="w-full h-full block"></canvas>
                                     
                                     <!-- Overlay Inicio / Game Over -->
                                     <div id="snakeOverlay" class="absolute inset-0 bg-slate-950/90 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center z-10">
@@ -811,20 +811,21 @@
                                 </div>
 
                                 <!-- Controles Táctiles (Visibles en Celular / Ocultos en Pantallas Grandes) -->
+                                <!-- Controles Táctiles (Visibles en Celular / Ocultos en Pantallas Grandes) -->
                                 <div class="w-full max-w-[240px] grid grid-cols-3 gap-2 my-2 lg:hidden">
                                     <div></div>
-                                    <button onclick="setSnakeDirection('UP')" class="h-14 bg-slate-800 active:bg-pink-600 border border-slate-700 text-white rounded-xl text-xl font-bold flex items-center justify-center shadow-md active:scale-95 transition">
+                                    <button onclick="setSnakeDirection('UP', event)" ontouchstart="setSnakeDirection('UP', event)" class="h-14 bg-slate-800 active:bg-pink-600 border border-slate-700 text-white rounded-xl text-xl font-bold flex items-center justify-center shadow-md active:scale-95 transition">
                                         <i class="fa-solid fa-chevron-up"></i>
                                     </button>
                                     <div></div>
 
-                                    <button onclick="setSnakeDirection('LEFT')" class="h-14 bg-slate-800 active:bg-pink-600 border border-slate-700 text-white rounded-xl text-xl font-bold flex items-center justify-center shadow-md active:scale-95 transition">
+                                    <button onclick="setSnakeDirection('LEFT', event)" ontouchstart="setSnakeDirection('LEFT', event)" class="h-14 bg-slate-800 active:bg-pink-600 border border-slate-700 text-white rounded-xl text-xl font-bold flex items-center justify-center shadow-md active:scale-95 transition">
                                         <i class="fa-solid fa-chevron-left"></i>
                                     </button>
-                                    <button onclick="setSnakeDirection('DOWN')" class="h-14 bg-slate-800 active:bg-pink-600 border border-slate-700 text-white rounded-xl text-xl font-bold flex items-center justify-center shadow-md active:scale-95 transition">
+                                    <button onclick="setSnakeDirection('DOWN', event)" ontouchstart="setSnakeDirection('DOWN', event)" class="h-14 bg-slate-800 active:bg-pink-600 border border-slate-700 text-white rounded-xl text-xl font-bold flex items-center justify-center shadow-md active:scale-95 transition">
                                         <i class="fa-solid fa-chevron-down"></i>
                                     </button>
-                                    <button onclick="setSnakeDirection('RIGHT')" class="h-14 bg-slate-800 active:bg-pink-600 border border-slate-700 text-white rounded-xl text-xl font-bold flex items-center justify-center shadow-md active:scale-95 transition">
+                                    <button onclick="setSnakeDirection('RIGHT', event)" ontouchstart="setSnakeDirection('RIGHT', event)" class="h-14 bg-slate-800 active:bg-pink-600 border border-slate-700 text-white rounded-xl text-xl font-bold flex items-center justify-center shadow-md active:scale-95 transition">
                                         <i class="fa-solid fa-chevron-right"></i>
                                     </button>
                                 </div>
@@ -1691,10 +1692,10 @@
             loadSnakeLeaderboard();
         }
 
-        // Fondo Blanco para resaltar la zona de juego
+        // Fondo Gris claro/Blanco para resaltar la zona de juego
         function drawSnakeBackground() {
             if (!snakeCtx || !snakeCanvas) return;
-            snakeCtx.fillStyle = '#ffffff';
+            snakeCtx.fillStyle = '#CFCFCF';
             snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
         }
 
@@ -1745,10 +1746,38 @@
             if (!container) return;
 
             if (!document.fullscreenElement) {
-                if (container.requestFullscreen) container.requestFullscreen();
-                else if (container.webkitRequestFullscreen) container.webkitRequestFullscreen();
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                }
             } else {
-                if (document.exitFullscreen) document.exitFullscreen();
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Escuchar cambios de pantalla completa para corregir estilos al entrar/salir
+        document.addEventListener('fullscreenchange', handleFullscreenResize);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenResize);
+
+        function handleFullscreenResize() {
+            const container = document.getElementById('snakeGameContainer');
+            if (!container) return;
+
+            if (document.fullscreenElement) {
+                // Al entrar en Fullscreen: Forzamos centrado y contenedor cuadrado
+                container.style.display = 'flex';
+                container.style.alignItems = 'center';
+                container.style.justifyContent = 'center';
+                container.style.backgroundColor = '#0f172a'; // Fondo slate-900
+            } else {
+                // Al salir: Limpiamos estilos inline
+                container.style.display = '';
+                container.style.alignItems = '';
+                container.style.justifyContent = '';
+                container.style.backgroundColor = '';
             }
         }
 
@@ -1819,6 +1848,7 @@
             snakeDx = snakeGridSize;
             snakeDy = 0;
             snakeScore = 0;
+            isSnakeChangingDirection = false;
             
             const scoreEl = document.getElementById('snakeScore');
             if (scoreEl) scoreEl.innerText = snakeScore;
@@ -1852,40 +1882,56 @@
             });
         }
 
-        function updateSnakeGame() {
-            if (!snakeCanvas || !snakeCtx) return;
-            isSnakeChangingDirection = false;
+function updateSnakeGame() {
+    if (!snakeCanvas || !snakeCtx) return;
+    isSnakeChangingDirection = false;
 
-            const head = { x: snakeBody[0].x + snakeDx, y: snakeBody[0].y + snakeDy };
+    // 1. Calcular dónde estaría la cabeza en el SIGUIENTE paso (sin moverla aún)
+    const nextX = snakeBody[0].x + snakeDx;
+    const nextY = snakeBody[0].y + snakeDy;
 
-            if (head.x < 0 || head.x >= snakeCanvas.width || head.y < 0 || head.y >= snakeCanvas.height) {
-                return gameOverSnake();
-            }
+    // 2. Comprobar si esa futura posición traspasa los límites del canvas
+    const hitsLeft   = nextX < 0;
+    const hitsRight  = nextX >= snakeCanvas.width;
+    const hitsTop    = nextY < 0;
+    const hitsBottom = nextY >= snakeCanvas.height;
 
-            for (let i = 0; i < snakeBody.length; i++) {
-                if (head.x === snakeBody[i].x && head.y === snakeBody[i].y) {
-                    return gameOverSnake();
-                }
-            }
+    if (hitsLeft || hitsRight || hitsTop || hitsBottom) {
+        // PERDIÓ: No agregamos la posición al cuerpo ni llamamos a drawSnakeGame()
+        gameOverSnake();
+        return; 
+    }
 
-            snakeBody.unshift(head);
-
-            if (head.x === snakeFood.x && head.y === snakeFood.y) {
-                snakeScore += 10;
-                const scoreEl = document.getElementById('snakeScore');
-                if (scoreEl) scoreEl.innerText = snakeScore;
-                spawnSnakeFood();
-            } else {
-                snakeBody.pop();
-            }
-
-            drawSnakeGame();
+    // 3. Comprobar colisión con el propio cuerpo
+    for (let i = 0; i < snakeBody.length; i++) {
+        if (nextX === snakeBody[i].x && nextY === snakeBody[i].y) {
+            gameOverSnake();
+            return;
         }
+    }
+
+    // 4. Si la posición es válida, recién actualizamos la cabeza
+    const head = { x: nextX, y: nextY };
+    snakeBody.unshift(head);
+
+    // 5. Comer Manzana o avanzar cuerpo
+    if (head.x === snakeFood.x && head.y === snakeFood.y) {
+        snakeScore += 10;
+        const scoreEl = document.getElementById('snakeScore');
+        if (scoreEl) scoreEl.innerText = snakeScore;
+        spawnSnakeFood();
+    } else {
+        snakeBody.pop();
+    }
+
+    // 6. Dibujar ÚNICAMENTE si el paso fue válido dentro del cuadro
+    drawSnakeGame();
+}
 
         function drawSnakeGame() {
             if (!snakeCtx || !snakeCanvas) return;
 
-            // 1. Fondo Blanco del Lienzo
+            // 1. Fondo Blanco/Gris del Lienzo
             snakeCtx.fillStyle = '#CFCFCF';
             snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
 
@@ -1898,7 +1944,7 @@
             snakeCtx.fill();
             snakeCtx.shadowBlur = 0;
 
-            // 3. Serpiente (Cabeza Púrpura y Cuerpo Azul/Violeta para máximo contraste sobre blanco)
+            // 3. Serpiente (Cabeza Púrpura y Cuerpo Azul/Violeta)
             snakeBody.forEach((part, index) => {
                 snakeCtx.fillStyle = index === 0 ? '#7c3aed' : '#9333ea';
                 snakeCtx.fillRect(part.x + 1, part.y + 1, snakeGridSize - 2, snakeGridSize - 2);
@@ -1906,21 +1952,17 @@
         }
 
         function handleSnakeKeyPress(e) {
-            if (isSnakeChangingDirection) return;
-
             const key = e.key;
-            const goingUp = snakeDy === -snakeGridSize;
-            const goingDown = snakeDy === snakeGridSize;
-            const goingRight = snakeDx === snakeGridSize;
-            const goingLeft = snakeDx === -snakeGridSize;
-
-            if ((key === 'ArrowLeft' || key === 'a' || key === 'A') && !goingRight) setSnakeDirection('LEFT');
-            else if ((key === 'ArrowUp' || key === 'w' || key === 'W') && !goingDown) setSnakeDirection('UP');
-            else if ((key === 'ArrowRight' || key === 'd' || key === 'D') && !goingLeft) setSnakeDirection('RIGHT');
-            else if ((key === 'ArrowDown' || key === 's' || key === 'S') && !goingUp) setSnakeDirection('DOWN');
+            if (key === 'ArrowLeft' || key === 'a' || key === 'A') setSnakeDirection('LEFT');
+            else if (key === 'ArrowUp' || key === 'w' || key === 'W') setSnakeDirection('UP');
+            else if (key === 'ArrowRight' || key === 'd' || key === 'D') setSnakeDirection('RIGHT');
+            else if (key === 'ArrowDown' || key === 's' || key === 'S') setSnakeDirection('DOWN');
         }
 
-        function setSnakeDirection(dir) {
+        function setSnakeDirection(dir, event = null) {
+            if (event && event.cancelable) {
+                event.preventDefault(); // Evita scroll y retraso táctil en móvil
+            }
             if (isSnakeChangingDirection) return;
 
             const goingUp = snakeDy === -snakeGridSize;
