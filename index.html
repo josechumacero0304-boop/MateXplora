@@ -775,45 +775,71 @@
                     </div>
 
                     <!-- JUEGO 5: Juego de la Serpiente -->
-                    <div id="game-snake" class="game-panel hidden space-y-6">
-                        <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-4">
-                            <div>
-                                <h3 class="text-2xl font-black text-white">Juego de la Serpiente</h3>
-                                <p class="text-xs text-slate-400">Atrapa los alimentos para sumar puntos y pon a prueba tus reflejos.</p>
-                            </div>
-                            <div class="text-xs font-bold text-pink-400 bg-slate-900 px-4 py-2 rounded-xl border border-slate-800">
-                                Puntaje: <span id="snakeScore" class="text-white text-sm ml-1">0</span>
-                            </div>
-                        </div>
+<!-- JUEGO 5: SERPIENTE -->
+<div id="game-snake" class="game-panel hidden max-w-5xl mx-auto">
+    <!-- Encabezado con título y botón Fullscreen -->
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-staff-snake text-pink-500"></i> Serpiente Matemática
+            </h3>
+            <p class="text-xs text-slate-400">Puntaje actual: <span id="snakeScore" class="font-bold text-pink-400">0</span> pts</p>
+        </div>
+        <!-- Botón Pantalla Completa -->
+        <button onclick="toggleSnakeFullscreen()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs flex items-center gap-2 transition">
+            <i class="fa-solid fa-expand"></i> Pantalla Completa
+        </button>
+    </div>
 
-                        <!-- Canvas y Contenedor -->
-                        <div class="flex flex-col items-center">
-                            <div id="snakeContainer" class="relative w-full max-w-md flex justify-center items-center bg-slate-900 rounded-2xl p-4 border border-slate-800 shadow-xl">
-                                <canvas id="snakeCanvas" width="320" height="320" class="bg-slate-950 rounded-xl border border-slate-800 shadow-inner"></canvas>
-                                
-                                <!-- Modal / Overlay de Inicio y Game Over -->
-                                <div id="snakeOverlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center">
-                                    <h4 id="snakeMessageTitle" class="text-2xl font-black text-white mb-2">¡Juego de la Serpiente!</h4>
-                                    <p id="snakeMessageSub" class="text-xs text-slate-400 mb-6 max-w-xs">Usa las flechas del teclado o los botones en pantalla para dirigir la serpiente.</p>
-                                    <button onclick="startSnakeGame()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 font-bold text-xs text-white shadow-lg hover:scale-105 active:scale-95 transition">
-                                        ¡Comenzar Juego!
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Botones de Control para Móviles / Tablets -->
-                            <div class="grid grid-cols-3 gap-2 mt-4 w-48 md:hidden">
-                                <div></div>
-                                <button onclick="setSnakeDirection('UP')" class="p-3 bg-slate-800 text-white rounded-xl text-center active:bg-pink-600 font-bold shadow">▲</button>
-                                <div></div>
-                                <button onclick="setSnakeDirection('LEFT')" class="p-3 bg-slate-800 text-white rounded-xl text-center active:bg-pink-600 font-bold shadow">◄</button>
-                                <button onclick="setSnakeDirection('DOWN')" class="p-3 bg-slate-800 text-white rounded-xl text-center active:bg-pink-600 font-bold shadow">▼</button>
-                                <button onclick="setSnakeDirection('RIGHT')" class="p-3 bg-slate-800 text-white rounded-xl text-center active:bg-pink-600 font-bold shadow">►</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- Layout Grid: Tablero a la izquierda, Tabla de Posiciones a la derecha -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        
+        <!-- Área del Juego (Canvas + Overlay) -->
+        <div id="snakeGameContainer" class="lg:col-span-2 relative aspect-square w-full max-w-[480px] mx-auto bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl flex items-center justify-center">
+            <canvas id="snakeCanvas" width="400" height="400" class="block bg-slate-950 rounded-xl"></canvas>
+            
+            <!-- Overlay Inicio / Game Over -->
+            <div id="snakeOverlay" class="absolute inset-0 bg-slate-950/90 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center p-6 text-center z-10">
+                <h4 id="snakeMessageTitle" class="text-2xl font-black text-white mb-2">¡Juego de la Serpiente!</h4>
+                <p id="snakeMessageSub" class="text-xs text-slate-400 mb-4 max-w-xs">Usa las flechas del teclado o los botones para jugar.</p>
+                <button id="snakeStartBtn" onclick="startSnakeGame()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 font-bold text-xs text-white shadow-lg hover:scale-105 active:scale-95 transition">
+                    ¡Comenzar Juego!
+                </button>
             </div>
+        </div>
+
+        <!-- Tabla de Puntajes (Ranking Supabase) -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-xl">
+            <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
+                <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-trophy text-yellow-400"></i> Tabla de Posiciones
+                </h4>
+                <button onclick="loadSnakeLeaderboard()" class="text-slate-400 hover:text-white text-xs" title="Actualizar ranking">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Puntajes -->
+            <div class="overflow-y-auto max-h-[350px] pr-1">
+                <table class="w-full text-left text-xs text-slate-300">
+                    <thead class="text-[10px] text-slate-400 uppercase bg-slate-950/50">
+                        <tr>
+                            <th class="py-2 px-2 rounded-l-lg">#</th>
+                            <th class="py-2 px-2">Estudiante</th>
+                            <th class="py-2 px-2 text-right rounded-r-lg">Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody id="snakeLeaderboardBody">
+                        <tr>
+                            <td colspan="3" class="text-center py-4 text-slate-500">Cargando ranking...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
         </section>
 
     </main>
@@ -888,188 +914,6 @@
     </div>
 
     <!-- JavaScript Code -->
-    <script>
-// ==========================================
-// JUEGO 5: LÓGICA DE LA SERPIENTE (SNAKE)
-// ==========================================
-let snakeCanvas = null;
-let snakeCtx = null;
-let snakeGameInterval = null;
-const snakeGridSize = 16;
-let snakeBody = [];
-let snakeFood = { x: 0, y: 0 };
-let snakeDx = snakeGridSize;
-let snakeDy = 0;
-let snakeScore = 0;
-let isSnakeChangingDirection = false;
-
-function initSnakeGame() {
-    snakeCanvas = document.getElementById('snakeCanvas');
-    if (snakeCanvas) {
-        snakeCtx = snakeCanvas.getContext('2d');
-        drawSnakeBackground();
-    }
-}
-
-function drawSnakeBackground() {
-    if (!snakeCtx || !snakeCanvas) return;
-    snakeCtx.fillStyle = '#020617';
-    snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
-}
-
-function startSnakeGame() {
-    // Asegurar que el canvas y el contexto existan
-    if (!snakeCanvas || !snakeCtx) {
-        initSnakeGame();
-    }
-    if (!snakeCanvas || !snakeCtx) return;
-
-    // Ocultar el overlay de inicio/game over
-    const overlay = document.getElementById('snakeOverlay');
-    if (overlay) overlay.classList.add('hidden');
-
-    // Resetear variables de juego
-    snakeBody = [
-        { x: 160, y: 160 },
-        { x: 144, y: 160 },
-        { x: 128, y: 160 }
-    ];
-    snakeDx = snakeGridSize;
-    snakeDy = 0;
-    snakeScore = 0;
-    
-    const scoreEl = document.getElementById('snakeScore');
-    if (scoreEl) scoreEl.innerText = snakeScore;
-
-    spawnSnakeFood();
-
-    // Iniciar el bucle de movimiento
-    if (snakeGameInterval) clearInterval(snakeGameInterval);
-    snakeGameInterval = setInterval(updateSnakeGame, 100);
-
-    // Controles de teclado
-    window.removeEventListener('keydown', handleSnakeKeyPress);
-    window.addEventListener('keydown', handleSnakeKeyPress);
-}
-
-function stopSnakeGame() {
-    if (snakeGameInterval) {
-        clearInterval(snakeGameInterval);
-        snakeGameInterval = null;
-    }
-    window.removeEventListener('keydown', handleSnakeKeyPress);
-}
-
-function spawnSnakeFood() {
-    if (!snakeCanvas) return;
-    snakeFood.x = Math.floor(Math.random() * (snakeCanvas.width / snakeGridSize)) * snakeGridSize;
-    snakeFood.y = Math.floor(Math.random() * (snakeCanvas.height / snakeGridSize)) * snakeGridSize;
-
-    snakeBody.forEach(part => {
-        if (part.x === snakeFood.x && part.y === snakeFood.y) {
-            spawnSnakeFood();
-        }
-    });
-}
-
-function updateSnakeGame() {
-    if (!snakeCanvas || !snakeCtx) return;
-    isSnakeChangingDirection = false;
-
-    const head = { x: snakeBody[0].x + snakeDx, y: snakeBody[0].y + snakeDy };
-
-    // Colisión con paredes
-    if (head.x < 0 || head.x >= snakeCanvas.width || head.y < 0 || head.y >= snakeCanvas.height) {
-        return gameOverSnake();
-    }
-
-    // Colisión con el cuerpo
-    for (let i = 0; i < snakeBody.length; i++) {
-        if (head.x === snakeBody[i].x && head.y === snakeBody[i].y) {
-            return gameOverSnake();
-        }
-    }
-
-    snakeBody.unshift(head);
-
-    // Comer alimento
-    if (head.x === snakeFood.x && head.y === snakeFood.y) {
-        snakeScore += 10;
-        const scoreEl = document.getElementById('snakeScore');
-        if (scoreEl) scoreEl.innerText = snakeScore;
-        spawnSnakeFood();
-    } else {
-        snakeBody.pop();
-    }
-
-    drawSnakeGame();
-}
-
-function drawSnakeGame() {
-    if (!snakeCtx || !snakeCanvas) return;
-
-    // Fondo
-    snakeCtx.fillStyle = '#020617';
-    snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
-
-    // Manzana / Alimento
-    snakeCtx.fillStyle = '#ec4899';
-    snakeCtx.shadowColor = '#ec4899';
-    snakeCtx.shadowBlur = 8;
-    snakeCtx.beginPath();
-    snakeCtx.arc(snakeFood.x + snakeGridSize / 2, snakeFood.y + snakeGridSize / 2, snakeGridSize / 2 - 1, 0, Math.PI * 2);
-    snakeCtx.fill();
-    snakeCtx.shadowBlur = 0;
-
-    // Serpiente
-    snakeBody.forEach((part, index) => {
-        snakeCtx.fillStyle = index === 0 ? '#a855f7' : '#7e22ce';
-        snakeCtx.fillRect(part.x + 1, part.y + 1, snakeGridSize - 2, snakeGridSize - 2);
-    });
-}
-
-function handleSnakeKeyPress(e) {
-    if (isSnakeChangingDirection) return;
-
-    const key = e.key;
-    const goingUp = snakeDy === -snakeGridSize;
-    const goingDown = snakeDy === snakeGridSize;
-    const goingRight = snakeDx === snakeGridSize;
-    const goingLeft = snakeDx === -snakeGridSize;
-
-    if ((key === 'ArrowLeft' || key === 'a' || key === 'A') && !goingRight) setSnakeDirection('LEFT');
-    else if ((key === 'ArrowUp' || key === 'w' || key === 'W') && !goingDown) setSnakeDirection('UP');
-    else if ((key === 'ArrowRight' || key === 'd' || key === 'D') && !goingLeft) setSnakeDirection('RIGHT');
-    else if ((key === 'ArrowDown' || key === 's' || key === 'S') && !goingUp) setSnakeDirection('DOWN');
-}
-
-function setSnakeDirection(dir) {
-    if (isSnakeChangingDirection) return;
-
-    const goingUp = snakeDy === -snakeGridSize;
-    const goingDown = snakeDy === snakeGridSize;
-    const goingRight = snakeDx === snakeGridSize;
-    const goingLeft = snakeDx === -snakeGridSize;
-
-    if (dir === 'LEFT' && !goingRight) { snakeDx = -snakeGridSize; snakeDy = 0; }
-    if (dir === 'UP' && !goingDown) { snakeDx = 0; snakeDy = -snakeGridSize; }
-    if (dir === 'RIGHT' && !goingLeft) { snakeDx = snakeGridSize; snakeDy = 0; }
-    if (dir === 'DOWN' && !goingUp) { snakeDx = 0; snakeDy = gridSize = snakeGridSize; }
-
-    isSnakeChangingDirection = true;
-}
-
-function gameOverSnake() {
-    stopSnakeGame();
-    const title = document.getElementById('snakeMessageTitle');
-    const sub = document.getElementById('snakeMessageSub');
-    const overlay = document.getElementById('snakeOverlay');
-
-    if (title) title.innerText = "¡Game Over!";
-    if (sub) sub.innerText = `Lograste hacer ${snakeScore} puntos.`;
-    if (overlay) overlay.classList.remove('hidden');
-}
-    </script>
     <script>
         // Mobile Navigation Toggle
         document.getElementById('mobileMenuBtn').addEventListener('click', () => {
@@ -1148,164 +992,165 @@ function gameOverSnake() {
         const SUPABASE_URL = 'https://rkvlxvyhkxpfscihozvx.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_9tFL0HXU65uvdgQwx6IQxA_tBRjvqdC';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        window.supabaseClient = supabaseClient; // <--- Para que funcione juego de la serpiente
 
-// Variable global para capturar el archivo
-let selectedFile = null;
+        // Variable global para capturar el archivo
+        let selectedFile = null;
 
-function handleFileSelect(input) {
-    if (input.files && input.files[0]) {
-        selectedFile = input.files[0];
-        document.getElementById('fileNameDisplay').innerText = `Archivo seleccionado: ${selectedFile.name}`;
-    }
-}
-
-// 1. Cargar trabajos guardados
-document.addEventListener('DOMContentLoaded', loadTrabajos);
-
-async function loadTrabajos() {
-    const { data: trabajos, error } = await supabaseClient
-        .from('trabajos')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-    if (error) {
-        console.error('Error al cargar trabajos:', error);
-        return;
-    }
-
-    const grid = document.getElementById('studentWorksGrid');
-    if (!grid) return;
-    
-    grid.innerHTML = '';
-
-    trabajos.forEach(trabajo => {
-        renderCard(trabajo);
-    });
-}
-
-// 2. Renderizar tarjeta con botón de descarga
-function renderCard(data) {
-    let gradeClass = '1sec';
-    if (data.grado.includes('2')) gradeClass = '2sec';
-    else if (data.grado.includes('3')) gradeClass = '3sec';
-    else if (data.grado.includes('4')) gradeClass = '4sec';
-    else if (data.grado.includes('5')) gradeClass = '5sec';
-
-    const gradeLabel = gradeClass.replace('sec', '° Año');
-
-    // Generar botón de archivo si existe la URL
-    const fileButtonHTML = data.archivo_url 
-        ? `<a href="${data.archivo_url}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 text-xs font-semibold transition border border-purple-500/30">
-            <i class="fa-solid fa-paperclip"></i> Ver / Descargar Adjunto
-           </a>`
-        : '';
-
-    const card = document.createElement('div');
-    card.className = `work-card ${gradeClass} glass-card rounded-2xl p-5 relative flex flex-col justify-between`;
-    
-    card.innerHTML = `
-        <div>
-            <div class="h-40 rounded-xl bg-gradient-to-br from-indigo-900 to-purple-900 flex items-center justify-center p-4 mb-4 relative overflow-hidden">
-                <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-purple-500/30 text-purple-200 text-[10px] font-bold">Entrega Virtual</span>
-                <i class="fa-solid fa-shapes text-6xl text-purple-400/60"></i>
-            </div>
-            <span class="text-xs font-bold text-pink-400">${gradeLabel}</span>
-            <h3 class="text-lg font-bold text-white mt-1">${data.titulo}</h3>
-            <p class="text-xs text-slate-400 mt-2">${data.comentarios}</p>
-            ${fileButtonHTML}
-            <p class="text-xs text-slate-300 font-semibold mt-3">
-                <i class="fa-solid fa-user-pen mr-1 text-cyan-400"></i> Alumno: ${data.nombre}
-            </p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-            <button onclick="likeWork(this)" class="text-xs font-bold text-slate-400 hover:text-pink-400 flex items-center gap-1.5 transition">
-                <i class="fa-regular fa-heart text-base"></i> <span class="likes-count">0</span> Me gusta
-            </button>
-            <span class="text-[11px] text-slate-500">${data.profesor}</span>
-        </div>
-    `;
-
-    document.getElementById('studentWorksGrid').prepend(card);
-}
-
-// 3. Subir archivo + guardar datos
-async function submitHomework(e) {
-    e.preventDefault();
-
-    const fileInput = document.getElementById('fileInput');
-    const file = (fileInput && fileInput.files[0]) ? fileInput.files[0] : selectedFile;
-
-    let filePublicUrl = null;
-
-    // Subir el archivo si fue seleccionado
-    if (file) {
-        const fileExt = file.name.split('.').pop();
-        const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
-        const filePath = `entregas/${fileName}`;
-
-        const { data: uploadData, error: uploadError } = await supabaseClient
-            .storage
-            .from('trabajos-archivos')
-            .upload(filePath, file);
-
-        if (uploadError) {
-            alert('Error al subir el archivo adjunto.');
-            console.error(uploadError);
-            return;
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                selectedFile = input.files[0];
+                document.getElementById('fileNameDisplay').innerText = `Archivo seleccionado: ${selectedFile.name}`;
+            }
         }
 
-        // Obtener URL Pública del archivo
-        const { data: urlData } = supabaseClient
-            .storage
-            .from('trabajos-archivos')
-            .getPublicUrl(filePath);
+        // 1. Cargar trabajos guardados
+        document.addEventListener('DOMContentLoaded', loadTrabajos);
 
-        filePublicUrl = urlData.publicUrl;
-    }
+        async function loadTrabajos() {
+            const { data: trabajos, error } = await supabaseClient
+                .from('trabajos')
+                .select('*')
+                .order('created_at', { ascending: false });
 
-    const nameInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Juan"]') || document.getElementById('studentName');
-    const gradeSelect = document.querySelectorAll('#homeworkForm select')[0] || document.getElementById('studentGrade');
-    const teacherSelect = document.querySelectorAll('#homeworkForm select')[1] || document.getElementById('teacherName');
-    const titleInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Ficha"]') || document.getElementById('workTitle');
-    const commentInput = document.querySelector('#homeworkForm textarea') || document.getElementById('workComments');
+            if (error) {
+                console.error('Error al cargar trabajos:', error);
+                return;
+            }
 
-    const newTrabajo = {
-        nombre: nameInput ? nameInput.value : 'Estudiante',
-        grado: gradeSelect ? gradeSelect.value : '1° Secundaria',
-        profesor: teacherSelect ? teacherSelect.value : 'Profesor',
-        titulo: titleInput ? titleInput.value : 'Trabajo Entregado',
-        comentarios: (commentInput && commentInput.value) ? commentInput.value : 'Trabajo enviado a través del Módulo Virtual.',
-        archivo_url: filePublicUrl
-    };
+            const grid = document.getElementById('studentWorksGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
 
-    // Guardar registro en la Base de Datos
-    const { data, error } = await supabaseClient
-        .from('trabajos')
-        .insert([newTrabajo])
-        .select();
+            trabajos.forEach(trabajo => {
+                renderCard(trabajo);
+            });
+        }
 
-    if (error) {
-        alert('Ocurrió un error al guardar el trabajo.');
-        console.error(error);
-        return;
-    }
+        // 2. Renderizar tarjeta con botón de descarga
+        function renderCard(data) {
+            let gradeClass = '1sec';
+            if (data.grado.includes('2')) gradeClass = '2sec';
+            else if (data.grado.includes('3')) gradeClass = '3sec';
+            else if (data.grado.includes('4')) gradeClass = '4sec';
+            else if (data.grado.includes('5')) gradeClass = '5sec';
 
-    if (data && data.length > 0) {
-        renderCard(data[0]);
-    }
+            const gradeLabel = gradeClass.replace('sec', '° Año');
 
-    // Mostrar ventana modal con el código de confirmación
-    const code = 'MB-HW-' + Math.floor(100000 + Math.random() * 900000);
-    document.getElementById('confirmTitle').innerText = "¡Trabajo Recibido!";
-    document.getElementById('confirmBody').innerText = "Tu tarea fue registrada correctamente en la base de datos del área de matemática de la I.E. 0670.";
-    document.getElementById('ticketCode').innerText = "Código de Recepción: " + code;
-    document.getElementById('confirmModal').style.display = 'flex';
+            // Generar botón de archivo si existe la URL
+            const fileButtonHTML = data.archivo_url 
+                ? `<a href="${data.archivo_url}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-300 text-xs font-semibold transition border border-purple-500/30">
+                    <i class="fa-solid fa-paperclip"></i> Ver / Descargar Adjunto
+                </a>`
+                : '';
 
-    // Resetear el formulario
-    document.getElementById('homeworkForm').reset();
-    document.getElementById('fileNameDisplay').innerText = "Haz clic para seleccionar tu archivo o arrástralo aquí";
-    selectedFile = null;
-}// Termino de guardar Trabajos
+            const card = document.createElement('div');
+            card.className = `work-card ${gradeClass} glass-card rounded-2xl p-5 relative flex flex-col justify-between`;
+            
+            card.innerHTML = `
+                <div>
+                    <div class="h-40 rounded-xl bg-gradient-to-br from-indigo-900 to-purple-900 flex items-center justify-center p-4 mb-4 relative overflow-hidden">
+                        <span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-purple-500/30 text-purple-200 text-[10px] font-bold">Entrega Virtual</span>
+                        <i class="fa-solid fa-shapes text-6xl text-purple-400/60"></i>
+                    </div>
+                    <span class="text-xs font-bold text-pink-400">${gradeLabel}</span>
+                    <h3 class="text-lg font-bold text-white mt-1">${data.titulo}</h3>
+                    <p class="text-xs text-slate-400 mt-2">${data.comentarios}</p>
+                    ${fileButtonHTML}
+                    <p class="text-xs text-slate-300 font-semibold mt-3">
+                        <i class="fa-solid fa-user-pen mr-1 text-cyan-400"></i> Alumno: ${data.nombre}
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+                    <button onclick="likeWork(this)" class="text-xs font-bold text-slate-400 hover:text-pink-400 flex items-center gap-1.5 transition">
+                        <i class="fa-regular fa-heart text-base"></i> <span class="likes-count">0</span> Me gusta
+                    </button>
+                    <span class="text-[11px] text-slate-500">${data.profesor}</span>
+                </div>
+            `;
+
+            document.getElementById('studentWorksGrid').prepend(card);
+        }
+
+        // 3. Subir archivo + guardar datos
+        async function submitHomework(e) {
+            e.preventDefault();
+
+            const fileInput = document.getElementById('fileInput');
+            const file = (fileInput && fileInput.files[0]) ? fileInput.files[0] : selectedFile;
+
+            let filePublicUrl = null;
+
+            // Subir el archivo si fue seleccionado
+            if (file) {
+                const fileExt = file.name.split('.').pop();
+                const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+                const filePath = `entregas/${fileName}`;
+
+                const { data: uploadData, error: uploadError } = await supabaseClient
+                    .storage
+                    .from('trabajos-archivos')
+                    .upload(filePath, file);
+
+                if (uploadError) {
+                    alert('Error al subir el archivo adjunto.');
+                    console.error(uploadError);
+                    return;
+                }
+
+                // Obtener URL Pública del archivo
+                const { data: urlData } = supabaseClient
+                    .storage
+                    .from('trabajos-archivos')
+                    .getPublicUrl(filePath);
+
+                filePublicUrl = urlData.publicUrl;
+            }
+
+            const nameInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Juan"]') || document.getElementById('studentName');
+            const gradeSelect = document.querySelectorAll('#homeworkForm select')[0] || document.getElementById('studentGrade');
+            const teacherSelect = document.querySelectorAll('#homeworkForm select')[1] || document.getElementById('teacherName');
+            const titleInput = document.querySelector('#homeworkForm input[placeholder*="Ej: Ficha"]') || document.getElementById('workTitle');
+            const commentInput = document.querySelector('#homeworkForm textarea') || document.getElementById('workComments');
+
+            const newTrabajo = {
+                nombre: nameInput ? nameInput.value : 'Estudiante',
+                grado: gradeSelect ? gradeSelect.value : '1° Secundaria',
+                profesor: teacherSelect ? teacherSelect.value : 'Profesor',
+                titulo: titleInput ? titleInput.value : 'Trabajo Entregado',
+                comentarios: (commentInput && commentInput.value) ? commentInput.value : 'Trabajo enviado a través del Módulo Virtual.',
+                archivo_url: filePublicUrl
+            };
+
+            // Guardar registro en la Base de Datos
+            const { data, error } = await supabaseClient
+                .from('trabajos')
+                .insert([newTrabajo])
+                .select();
+
+            if (error) {
+                alert('Ocurrió un error al guardar el trabajo.');
+                console.error(error);
+                return;
+            }
+
+            if (data && data.length > 0) {
+                renderCard(data[0]);
+            }
+
+            // Mostrar ventana modal con el código de confirmación
+            const code = 'MB-HW-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('confirmTitle').innerText = "¡Trabajo Recibido!";
+            document.getElementById('confirmBody').innerText = "Tu tarea fue registrada correctamente en la base de datos del área de matemática de la I.E. 0670.";
+            document.getElementById('ticketCode').innerText = "Código de Recepción: " + code;
+            document.getElementById('confirmModal').style.display = 'flex';
+
+            // Resetear el formulario
+            document.getElementById('homeworkForm').reset();
+            document.getElementById('fileNameDisplay').innerText = "Haz clic para seleccionar tu archivo o arrástralo aquí";
+            selectedFile = null;
+        }// Termino de guardar Trabajos
 
 
 
@@ -1795,6 +1640,303 @@ async function submitHomework(e) {
             if (typeof initCrossword === 'function') initCrossword();
             if (typeof initMagicSquare === 'function') initMagicSquare();
         };
+        // ==========================================
+        // JUEGO 5: LÓGICA DE LA SERPIENTE (SNAKE)
+        // ==========================================
+        let snakeCanvas = null;
+        let snakeCtx = null;
+        let snakeGameInterval = null;
+        const snakeGridSize = 16;
+        let snakeBody = [];
+        let snakeFood = { x: 0, y: 0 };
+        let snakeDx = snakeGridSize;
+        let snakeDy = 0;
+        let snakeScore = 0;
+        let isSnakeChangingDirection = false;
+
+        // Obtener la instancia del cliente Supabase
+        function getSupabaseClient() {
+            return window.supabaseClient || window._supabase || window.supabaseInstance || (typeof supabase !== 'undefined' && typeof supabase.from === 'function' ? supabase : null);
+        }
+
+        function initSnakeGame() {
+            snakeCanvas = document.getElementById('snakeCanvas');
+            if (snakeCanvas) {
+                snakeCtx = snakeCanvas.getContext('2d');
+                drawSnakeBackground();
+            }
+            loadSnakeLeaderboard();
+        }
+
+        // Fondo Blanco para resaltar la zona de juego
+        function drawSnakeBackground() {
+            if (!snakeCtx || !snakeCanvas) return;
+            snakeCtx.fillStyle = '#ffffff';
+            snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+        }
+
+        // Cargar Top 10 desde Supabase
+        async function loadSnakeLeaderboard() {
+            const tbody = document.getElementById('snakeLeaderboardBody');
+            if (!tbody) return;
+
+            const db = getSupabaseClient();
+            if (!db) {
+                tbody.innerHTML = `<tr><td colspan="3" class="text-center py-4 text-slate-500">Sin conexión a BD</td></tr>`;
+                return;
+            }
+
+            try {
+                const { data, error } = await db
+                    .from('scores_serpiente')
+                    .select('nombre_estudiante, puntaje')
+                    .order('puntaje', { ascending: false })
+                    .limit(10);
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="3" class="text-center py-4 text-slate-500">Sé el primero en jugar</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = data.map((item, index) => {
+                    const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
+                    return `
+                        <tr class="border-b border-slate-800/50 hover:bg-slate-800/30">
+                            <td class="py-2 px-2 font-bold text-slate-400">${medal}</td>
+                            <td class="py-2 px-2 font-medium text-white truncate max-w-[120px]">${item.nombre_estudiante}</td>
+                            <td class="py-2 px-2 text-right font-bold text-pink-400">${item.puntaje}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error("Error al cargar el ranking:", err);
+                tbody.innerHTML = `<tr><td colspan="3" class="text-center py-4 text-rose-400">Error al cargar datos</td></tr>`;
+            }
+        }
+
+        // Alternar Pantalla Completa
+        function toggleSnakeFullscreen() {
+            const container = document.getElementById('snakeGameContainer');
+            if (!container) return;
+
+            if (!document.fullscreenElement) {
+                if (container.requestFullscreen) container.requestFullscreen();
+                else if (container.webkitRequestFullscreen) container.webkitRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+            }
+        }
+
+        // Crear input dinámico para el nombre si no existe
+        function getOrCreatePlayerInput() {
+            let input = document.getElementById('snakePlayerName');
+            if (!input) {
+                const overlay = document.getElementById('snakeOverlay');
+                if (overlay) {
+                    const container = document.createElement('div');
+                    container.id = 'snakePlayerInputContainer';
+                    container.className = 'w-full max-w-xs mb-4 my-2';
+                    
+                    input = document.createElement('input');
+                    input.type = 'text';
+                    input.id = 'snakePlayerName';
+                    input.placeholder = 'Ingresa tu nombre...';
+                    input.className = 'w-full px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs text-center focus:outline-none focus:border-pink-500 shadow-inner';
+                    
+                    container.appendChild(input);
+                    const btn = overlay.querySelector('button');
+                    if (btn) overlay.insertBefore(container, btn);
+                    else overlay.appendChild(container);
+                }
+            }
+            return input;
+        }
+
+        async function startSnakeGame() {
+            const nameInput = document.getElementById('snakePlayerName');
+            const db = getSupabaseClient();
+
+            if (snakeScore > 0 && nameInput && nameInput.value.trim() !== '') {
+                const playerName = nameInput.value.trim();
+
+                if (db) {
+                    try {
+                        const { error } = await db
+                            .from('scores_serpiente')
+                            .insert([{ nombre_estudiante: playerName, puntaje: snakeScore }]);
+
+                        if (!error) {
+                            loadSnakeLeaderboard();
+                        }
+                    } catch (err) {
+                        console.error("Excepción al guardar:", err);
+                    }
+                }
+                nameInput.value = '';
+            }
+
+            const inputContainer = document.getElementById('snakePlayerInputContainer');
+            if (inputContainer) inputContainer.classList.add('hidden');
+
+            const overlay = document.getElementById('snakeOverlay');
+            if (overlay) overlay.classList.add('hidden');
+
+            if (!snakeCanvas || !snakeCtx) {
+                initSnakeGame();
+            }
+            if (!snakeCanvas || !snakeCtx) return;
+
+            snakeBody = [
+                { x: 160, y: 160 },
+                { x: 144, y: 160 },
+                { x: 128, y: 160 }
+            ];
+            snakeDx = snakeGridSize;
+            snakeDy = 0;
+            snakeScore = 0;
+            
+            const scoreEl = document.getElementById('snakeScore');
+            if (scoreEl) scoreEl.innerText = snakeScore;
+
+            spawnSnakeFood();
+
+            if (snakeGameInterval) clearInterval(snakeGameInterval);
+            snakeGameInterval = setInterval(updateSnakeGame, 100);
+
+            window.removeEventListener('keydown', handleSnakeKeyPress);
+            window.addEventListener('keydown', handleSnakeKeyPress);
+        }
+
+        function stopSnakeGame() {
+            if (snakeGameInterval) {
+                clearInterval(snakeGameInterval);
+                snakeGameInterval = null;
+            }
+            window.removeEventListener('keydown', handleSnakeKeyPress);
+        }
+
+        function spawnSnakeFood() {
+            if (!snakeCanvas) return;
+            snakeFood.x = Math.floor(Math.random() * (snakeCanvas.width / snakeGridSize)) * snakeGridSize;
+            snakeFood.y = Math.floor(Math.random() * (snakeCanvas.height / snakeGridSize)) * snakeGridSize;
+
+            snakeBody.forEach(part => {
+                if (part.x === snakeFood.x && part.y === snakeFood.y) {
+                    spawnSnakeFood();
+                }
+            });
+        }
+
+        function updateSnakeGame() {
+            if (!snakeCanvas || !snakeCtx) return;
+            isSnakeChangingDirection = false;
+
+            const head = { x: snakeBody[0].x + snakeDx, y: snakeBody[0].y + snakeDy };
+
+            if (head.x < 0 || head.x >= snakeCanvas.width || head.y < 0 || head.y >= snakeCanvas.height) {
+                return gameOverSnake();
+            }
+
+            for (let i = 0; i < snakeBody.length; i++) {
+                if (head.x === snakeBody[i].x && head.y === snakeBody[i].y) {
+                    return gameOverSnake();
+                }
+            }
+
+            snakeBody.unshift(head);
+
+            if (head.x === snakeFood.x && head.y === snakeFood.y) {
+                snakeScore += 10;
+                const scoreEl = document.getElementById('snakeScore');
+                if (scoreEl) scoreEl.innerText = snakeScore;
+                spawnSnakeFood();
+            } else {
+                snakeBody.pop();
+            }
+
+            drawSnakeGame();
+        }
+
+        function drawSnakeGame() {
+            if (!snakeCtx || !snakeCanvas) return;
+
+            // 1. Fondo Blanco del Lienzo
+            snakeCtx.fillStyle = '#CFCFCF';
+            snakeCtx.fillRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+            // 2. Comida (Manzana Roja Vistosa con Sombra)
+            snakeCtx.fillStyle = '#ef4444';
+            snakeCtx.shadowColor = '#ef4444';
+            snakeCtx.shadowBlur = 6;
+            snakeCtx.beginPath();
+            snakeCtx.arc(snakeFood.x + snakeGridSize / 2, snakeFood.y + snakeGridSize / 2, snakeGridSize / 2 - 1, 0, Math.PI * 2);
+            snakeCtx.fill();
+            snakeCtx.shadowBlur = 0;
+
+            // 3. Serpiente (Cabeza Púrpura y Cuerpo Azul/Violeta para máximo contraste sobre blanco)
+            snakeBody.forEach((part, index) => {
+                snakeCtx.fillStyle = index === 0 ? '#7c3aed' : '#9333ea';
+                snakeCtx.fillRect(part.x + 1, part.y + 1, snakeGridSize - 2, snakeGridSize - 2);
+            });
+        }
+
+        function handleSnakeKeyPress(e) {
+            if (isSnakeChangingDirection) return;
+
+            const key = e.key;
+            const goingUp = snakeDy === -snakeGridSize;
+            const goingDown = snakeDy === snakeGridSize;
+            const goingRight = snakeDx === snakeGridSize;
+            const goingLeft = snakeDx === -snakeGridSize;
+
+            if ((key === 'ArrowLeft' || key === 'a' || key === 'A') && !goingRight) setSnakeDirection('LEFT');
+            else if ((key === 'ArrowUp' || key === 'w' || key === 'W') && !goingDown) setSnakeDirection('UP');
+            else if ((key === 'ArrowRight' || key === 'd' || key === 'D') && !goingLeft) setSnakeDirection('RIGHT');
+            else if ((key === 'ArrowDown' || key === 's' || key === 'S') && !goingUp) setSnakeDirection('DOWN');
+        }
+
+        function setSnakeDirection(dir) {
+            if (isSnakeChangingDirection) return;
+
+            const goingUp = snakeDy === -snakeGridSize;
+            const goingDown = snakeDy === snakeGridSize;
+            const goingRight = snakeDx === snakeGridSize;
+            const goingLeft = snakeDx === -snakeGridSize;
+
+            if (dir === 'LEFT' && !goingRight) { snakeDx = -snakeGridSize; snakeDy = 0; }
+            if (dir === 'UP' && !goingDown) { snakeDx = 0; snakeDy = -snakeGridSize; }
+            if (dir === 'RIGHT' && !goingLeft) { snakeDx = snakeGridSize; snakeDy = 0; }
+            if (dir === 'DOWN' && !goingUp) { snakeDx = 0; snakeDy = snakeGridSize; }
+
+            isSnakeChangingDirection = true;
+        }
+
+        function gameOverSnake() {
+            stopSnakeGame();
+            
+            const title = document.getElementById('snakeMessageTitle');
+            const sub = document.getElementById('snakeMessageSub');
+            const overlay = document.getElementById('snakeOverlay');
+            const overlayBtn = overlay ? overlay.querySelector('button') : null;
+
+            if (title) title.innerText = "¡Game Over!";
+            if (sub) sub.innerText = `Puntaje obtenido: ${snakeScore} puntos.`;
+            
+            if (snakeScore > 0) {
+                getOrCreatePlayerInput();
+                const inputContainer = document.getElementById('snakePlayerInputContainer');
+                if (inputContainer) inputContainer.classList.remove('hidden');
+                if (overlayBtn) overlayBtn.innerText = "Guardar Puntaje y Reiniciar";
+            } else {
+                const inputContainer = document.getElementById('snakePlayerInputContainer');
+                if (inputContainer) inputContainer.classList.add('hidden');
+                if (overlayBtn) overlayBtn.innerText = "Reintentar";
+            }
+
+            if (overlay) overlay.classList.remove('hidden');
+        }
     </script>
 </body>
 </html>
